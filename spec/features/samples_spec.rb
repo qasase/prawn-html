@@ -6,8 +6,8 @@ RSpec.describe 'Samples' do
       html = File.read(file)
       pdf = Prawn::Document.new(page_size: 'A4', page_layout: :portrait)
       PrawnHtml.append_html(pdf, html)
-      expected_pdf = File.read(file.gsub(/\.html\Z/, '.pdf'))
-      expect(Zlib.crc32(pdf.render)).to eq Zlib.crc32(expected_pdf)
+      expected_file = file.sub(/\.html\Z/, '.pdf')
+      expect(TestUtils.pdf_contents(StringIO.new(pdf.render))).to eq(TestUtils.pdf_contents(expected_file))
     end
   end
 end

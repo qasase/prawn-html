@@ -30,9 +30,9 @@ module PrawnHtml
       private
 
       def formatted_counter
-        return "#{@counter}." if @parent_counters.blank?
+        return "#{@counter}." if @parent_counters.empty?
 
-        (@parent_counters + [@counter]).compact.join('.')
+        (@parent_counters + [@counter]).join('.')
       end
     end
   end

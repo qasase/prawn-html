@@ -30,12 +30,10 @@ RSpec.describe PrawnHtml::Tags::Li do
   describe 'when the parent is an ol element' do
     subject(:before_content) { li.before_content }
 
-    let(:context) { instance_double(PrawnHtml::Context) }
     let(:parent) { PrawnHtml::Tags::Ol.new(:ol) }
 
     before do
-      li.parent = parent
-      li.on_context_add(context)
+      PrawnHtml::Context.new.add(parent).add(li)
     end
 
     it 'sets the counter in before content' do

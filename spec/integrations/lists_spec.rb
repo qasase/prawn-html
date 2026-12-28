@@ -7,6 +7,24 @@ RSpec.describe 'Lists' do
     PrawnHtml.append_html(pdf, html)
   end
 
+  context 'with a nested ordered list' do
+    let(:html) do
+      <<~HTML
+        <ol>
+          <li>First</li>
+          <li>Second<ol><li>Child</li><li>Sibling</li></ol></li>
+          <li>Third</li>
+        </ol>
+      HTML
+    end
+
+    it 'prefixes nested numbers with the parent number and resumes the outer list' do
+      expect(PDF::Inspector::Text.analyze(pdf.render).strings).to eq(
+        ['1. First', '2. Second', '2.1 Child', '2.2 Sibling', '3. Third']
+      )
+    end
+  end
+
   context 'with an empty ul list' do
     let(:html) do
       <<~HTML
@@ -45,7 +63,7 @@ RSpec.describe 'Lists' do
 
       font = TestUtils.default_font
       margin_left = PrawnHtml::Utils.convert_size(PrawnHtml::Tags::Ul::MARGIN_LEFT.to_s)
-      x = pdf.page.margins[:left] + margin_left + PrawnHtml::Tags::Li::INDENT_UL
+      x = pdf.page.margins[:left] + margin_left
       y = pdf.y - font.ascender - PrawnHtml::Utils.convert_size(PrawnHtml::Tags::Ul::MARGIN_TOP.to_s)
 
       expected_array = [

@@ -47,17 +47,17 @@ RSpec.describe PrawnHtml::Tags::Ul do
     it 'sends the expected buffer elements to the pdf', :aggregate_failures do
       expect(pdf).to have_received(:puts).with(
         [{ size: size, text: "• First item" }],
-        { indent_paragraphs: PrawnHtml::Tags::Li::INDENT_UL, leading: TestUtils.adjust_leading },
+        { leading: TestUtils.adjust_leading },
         { bounding_box: nil, left_indent: margin_left }
       )
       expect(pdf).to have_received(:puts).with(
         [{ size: size, text: "• Second item" }],
-        { indent_paragraphs: PrawnHtml::Tags::Li::INDENT_UL, leading: TestUtils.adjust_leading },
+        { leading: TestUtils.adjust_leading },
         { bounding_box: nil, left_indent: margin_left }
       )
       expect(pdf).to have_received(:puts).with(
         [{ size: size, text: "• Third item" }],
-        { indent_paragraphs: PrawnHtml::Tags::Li::INDENT_UL, leading: TestUtils.adjust_leading },
+        { leading: TestUtils.adjust_leading },
         { bounding_box: nil, left_indent: margin_left }
       )
     end

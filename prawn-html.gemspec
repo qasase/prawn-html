@@ -24,6 +24,6 @@ Gem::Specification.new do |spec|
   spec.files         = Dir['lib/**/*', 'LICENSE.txt', 'README.md']
   spec.require_paths = ['lib']
 
-  spec.add_runtime_dependency 'oga', '~> 3.3'
-  spec.add_runtime_dependency 'prawn', '~> 2.4'
+  spec.add_runtime_dependency 'oga'
+  spec.add_runtime_dependency 'prawn'
 end

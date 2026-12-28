@@ -6,6 +6,7 @@ gemspec
 
 group :development, :test do
   # Testing
+  gem 'ostruct'
   gem 'pdf-inspector', require: 'pdf/inspector'
   gem 'rspec'
   gem 'simplecov', require: false

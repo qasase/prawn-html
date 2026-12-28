@@ -29,6 +29,15 @@ module TestUtils
     width
   end
 
+  # Ignore PDF dictionary key order while comparing every object and stream.
+  def pdf_contents(source)
+    objects = PDF::Reader.new(source).objects
+    contents = objects.to_h.transform_values do |object|
+      object.is_a?(PDF::Reader::Stream) ? [object.hash, object.data] : object
+    end
+    [objects.pdf_version, objects.trailer, contents]
+  end
+
   def prawn_document
     ::Prawn::Document.new(page_size: 'A4', page_layout: :portrait)
   end
